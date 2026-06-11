@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: storyforge
+
+resources:
+  - namespace.yaml
+  - api.yaml
+  - web.yaml
+  - worker.yaml
+  - ingress.yaml
+  - hpa.yaml
+  # secrets: create from secrets.example.yaml via your secret manager — never commit real values
+
+images:
+  - name: storyforge-api
+    newName: ghcr.io/storyforge-ai/storyforge-api
+    newTag: "0.1.0"
+  - name: storyforge-web
+    newName: ghcr.io/storyforge-ai/storyforge-web
+    newTag: "0.1.0"

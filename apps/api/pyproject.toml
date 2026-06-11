@@ -1,0 +1,77 @@
+[project]
+name = "storyforge-api"
+version = "0.1.0"
+description = "StoryForge AI backend — the open-source AI video creation OS"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic[email]>=2.8",
+    "pydantic-settings>=2.4",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29",
+    "alembic>=1.13",
+    "pgvector>=0.3",
+    "argon2-cffi>=23.1",
+    "pyjwt>=2.9",
+    "cryptography>=43.0",
+    "celery[redis]>=5.4",
+    "redis>=5.0",
+    "httpx>=0.27",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+ai = [
+    "anthropic>=0.40",
+    "openai>=1.50",
+]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["storyforge*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "TID"]
+ignore = ["B008"]  # FastAPI Depends() in defaults is idiomatic
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+# Architecture boundary: engines/ and promptir/ stay decoupled from the web/db layers.
+"storyforge.db".msg = "engines/ and promptir/ must not import the db layer (docs/04 §4)"
+
+[tool.ruff.lint.per-file-ignores]
+# The boundary above applies to engines/ and promptir/ only; enforce via package location.
+"storyforge/api/**" = ["TID251"]
+"storyforge/workers/**" = ["TID251"]
+"storyforge/db/**" = ["TID251"]
+"migrations/**" = ["TID251", "E402"]
+"tests/**" = ["TID251"]
+"storyforge/main.py" = ["TID251"]
+
+[tool.mypy]
+python_version = "3.12"
+strict_optional = true
+warn_unused_ignores = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+exclude = ["migrations/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

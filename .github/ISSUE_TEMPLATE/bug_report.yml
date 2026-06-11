@@ -1,0 +1,62 @@
+name: 🐛 Bug Report
+description: Something isn't working as expected
+title: "[bug]: "
+labels: ["type: bug", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please search existing issues first.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+      placeholder: "Compiling a scene to Kling drops the negative prompt..."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create a project with genre "thriller"
+        2. POST /api/v1/scenes/{id}/prompts/compile?platform=kling
+        3. Observe response
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Story Engine
+        - Character Engine
+        - World Builder
+        - Scene Director
+        - Prompt Engine / Compilers
+        - Voiceover / Music / Thumbnail / Shorts
+        - API / Backend
+        - Web UI
+        - Database / Migrations
+        - Deployment / Infra
+        - Docs
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: "v0.1.0 or commit SHA"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS, Python/Node versions, docker compose vs k8s, AI_PROVIDER"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell

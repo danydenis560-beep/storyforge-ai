@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* "Midnight Studio" — docs/09 §2. Tailwind colors mirror these variables. */
+:root {
+  --bg: #0b0d12;
+  --surface: #12151d;
+  --surface-2: #1a1e29;
+  --border: #262b3a;
+  --text: #e8eaf2;
+  --text-dim: #9aa1b5;
+  --accent: #f5b83d;
+  --accent-2: #5b8cff;
+  --ai: #b07cff;
+}
+
+body {
+  @apply bg-bg text-ink antialiased;
+}
+
+/* AI-draft affordance: dashed violet frame until accepted (docs/09 §1.3) */
+.ai-draft {
+  @apply border border-dashed border-ai/60 rounded-card relative;
+}
+.ai-draft::before {
+  content: "✦ draft";
+  @apply absolute -top-2.5 left-3 px-1.5 text-xs text-ai bg-surface;
+}
+
+.prompt-mono {
+  @apply font-mono text-sm leading-relaxed text-ink/90;
+}
+
+::selection {
+  background: rgba(245, 184, 61, 0.3);
+}

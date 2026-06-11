@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels: { app: storyforge-api }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: storyforge-api }
+  template:
+    metadata:
+      labels: { app: storyforge-api }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      initContainers:
+        - name: migrate
+          image: storyforge-api
+          command: ["alembic", "upgrade", "head"]
+          envFrom:
+            - secretRef: { name: storyforge-secrets }
+          env:
+            - { name: ENVIRONMENT, value: production }
+      containers:
+        - name: api
+          image: storyforge-api
+          ports: [{ containerPort: 8000 }]
+          envFrom:
+            - secretRef: { name: storyforge-secrets }
+          env:
+            - { name: ENVIRONMENT, value: production }
+            - { name: WEB_ORIGIN, value: "https://app.storyforge.dev" }
+            - { name: AI_PROVIDER, value: anthropic }
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { cpu: "2", memory: 1Gi }
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8000 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector: { app: storyforge-api }
+  ports:
+    - port: 80
+      targetPort: 8000

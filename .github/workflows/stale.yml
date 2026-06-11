@@ -1,0 +1,26 @@
+name: Close stale issues
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+
+permissions:
+  issues: true
+  pull-requests: true
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-stale: 60
+          days-before-close: 14
+          stale-issue-label: "status: stale"
+          exempt-issue-labels: "status: confirmed,type: security,pinned,good first issue"
+          stale-issue-message: >
+            This issue has been quiet for 60 days. It will close in 14 days unless
+            there's new activity. If it still matters to you, a comment or 👍 keeps it open.
+          stale-pr-message: >
+            This PR has been quiet for 60 days and will close in 14 days without activity.
+            Maintainers: if it's blocked on review, label it `status: needs-review`.

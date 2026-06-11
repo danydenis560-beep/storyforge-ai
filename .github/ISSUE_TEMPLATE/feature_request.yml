@@ -1,0 +1,47 @@
+name: ✨ Feature Request
+description: Propose a new capability or improvement
+title: "[feat]: "
+labels: ["type: feature", "status: needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What creator/developer problem does this solve? Who hits it and how often?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What you'd like to see. Mockups, API sketches, and prompt examples welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Story Engine
+        - Character Engine
+        - World Builder
+        - Scene Director
+        - Prompt Engine / Compilers
+        - Voiceover / Music / Thumbnail / Shorts
+        - Creator Workspace (UI)
+        - Collaboration
+        - Marketplace
+        - API / Backend
+        - Deployment / Infra
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I'm willing to implement this with maintainer guidance

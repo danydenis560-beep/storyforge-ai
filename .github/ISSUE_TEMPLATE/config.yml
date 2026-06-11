@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Questions & ideas (GitHub Discussions)
+    url: https://github.com/storyforge-ai/storyforge/discussions
+    about: Ask questions, share what you built, propose big ideas (RFCs)
+  - name: 🎨 Discord community
+    url: https://discord.gg/storyforge
+    about: Real-time chat with creators and contributors
+  - name: 🔒 Security reports
+    url: https://github.com/storyforge-ai/storyforge/security/advisories/new
+    about: Report vulnerabilities privately — never in a public issue

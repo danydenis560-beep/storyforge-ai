@@ -1,0 +1,12 @@
+# Maintainer review routing. Last matching pattern wins.
+# Teams are defined in the storyforge-ai GitHub org.
+
+*                               @storyforge-ai/maintainers
+
+/apps/api/storyforge/engines/   @storyforge-ai/ai-team
+/apps/api/storyforge/promptir/  @storyforge-ai/ai-team
+/apps/api/storyforge/db/        @storyforge-ai/backend
+/apps/web/                      @storyforge-ai/frontend
+/infra/                         @storyforge-ai/infra
+/docs/                          @storyforge-ai/maintainers
+/SECURITY.md                    @storyforge-ai/security

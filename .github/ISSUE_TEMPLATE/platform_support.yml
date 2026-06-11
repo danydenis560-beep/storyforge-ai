@@ -1,0 +1,33 @@
+name: 🎬 New AI Platform Support
+description: Request a compiler for a new AI video/image/audio platform
+title: "[platform]: "
+labels: ["type: platform", "good first issue"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform name & URL
+      placeholder: "e.g. Veo 4 — https://deepmind.google/models/veo/"
+    validations:
+      required: true
+  - type: dropdown
+    id: modality
+    attributes:
+      label: Modality
+      options: [Video, Image, Audio/Voice, Music, Multi-modal]
+    validations:
+      required: true
+  - type: textarea
+    id: prompt-format
+    attributes:
+      label: Prompt format documentation
+      description: |
+        Link official prompting guides and paste 2–3 example prompts that work well.
+        This is the most valuable part — compilers are built from real prompt corpora.
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Known capabilities/limits
+      placeholder: "Max duration, aspect ratios, negative prompts, camera-control syntax, image-init, audio…"
