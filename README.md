@@ -5,7 +5,7 @@
 **The open-source AI video creation OS.**
 Type one idea. Leave with a production.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/storyforge-ai/storyforge/ci.yml?label=CI)](https://github.com/storyforge-ai/storyforge/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/danydenis560-beep/storyforge-ai/ci.yml?label=CI)](https://github.com/danydenis560-beep/storyforge-ai/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Discord](https://img.shields.io/badge/discord-join-5B8CFF)](https://discord.gg/storyforge)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-3DD68C)](CONTRIBUTING.md)
@@ -55,7 +55,7 @@ prompt dialect.** One canonical creative graph; everything compiled from it.
 **Docker (everything):**
 
 ```bash
-git clone https://github.com/storyforge-ai/storyforge.git && cd storyforge
+git clone https://github.com/danydenis560-beep/storyforge-ai.git && cd storyforge-ai
 cp .env.example .env        # defaults work — AI_PROVIDER=mock needs no API keys
 docker compose up -d --build
 docker compose exec api alembic upgrade head

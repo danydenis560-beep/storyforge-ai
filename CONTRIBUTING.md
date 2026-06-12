@@ -8,8 +8,8 @@ and bug reports. The full guide lives in
 ## Quick start (5 minutes)
 
 ```bash
-git clone https://github.com/storyforge-ai/storyforge.git
-cd storyforge
+git clone https://github.com/danydenis560-beep/storyforge-ai.git
+cd storyforge-ai
 cp .env.example .env          # defaults work; AI_PROVIDER=mock needs no keys
 make infra                    # Postgres + Redis + MinIO via Docker
 make api-install && make migrate && make api-dev    # API on :8000
@@ -22,7 +22,7 @@ Open http://localhost:8000/docs for the interactive API and http://localhost:300
 
 | You are…            | Highest-impact contribution                                                                 |
 | ------------------- | ------------------------------------------------------------------------------------------- |
-| Developer           | Issues labeled [`good first issue`](https://github.com/storyforge-ai/storyforge/labels/good%20first%20issue), new platform compilers, engine improvements |
+| Developer           | Issues labeled [`good first issue`](https://github.com/danydenis560-beep/storyforge-ai/labels/good%20first%20issue), new platform compilers, engine improvements |
 | Prompt engineer     | Improve engine templates in `apps/api/storyforge/engines/`, add golden examples              |
 | AI video creator    | Test compiled prompts on real platforms, file `[platform]` issues with what worked/failed    |
 | Writer / filmmaker  | Story-structure templates, genre packs, scene-direction vocabulary                           |
